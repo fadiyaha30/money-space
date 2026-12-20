@@ -15,24 +15,25 @@
 <title>Money Space</title>
 <meta name="claude:search" content="A personal envelope budgeting app in Japanese yen. Record income and expenses; salary is split automatically across budget categories, unused monthly budgets roll into protected savings, and funds accumulate toward goals. Includes safe-to-spend cards, a purchase affordability simulator, subscriptions, reports and backups. Similar to YNAB or a digital envelope system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121413);--card:light-dark(#FFFFFF,#1B1E1D);--side:light-dark(#FBFAF7,#161918);--ink:light-dark(#1F2328,#E8EAE6);--mute:light-dark(#5F6670,#A3AAA6);--line:light-dark(#ECEAE4,#2A2E2C);--soft:light-dark(#F1F0EB,#242827);--acc:light-dark(#2F6B4F,#7CC59A);--accbg:light-dark(#E9F2EC,#1E3328);--onacc:light-dark(#FFFFFF,#0E1A14);--ok:light-dark(#2E7D4F,#7CC59A);--okbg:light-dark(#E6F4EA,#1E3328);--warn:light-dark(#8A5600,#F0B44C);--warnbg:light-dark(#FDF1DC,#3A2E17);--bad:light-dark(#B23A25,#F08A76);--badbg:light-dark(#FBE6E2,#3D2420);--herobg:light-dark(#2F6B4F,#1E4433);--s1:light-dark(#257de0,#338ced);--s3:light-dark(#00b894,#00a888);--s2:light-dark(#f47230,#e76624);--track:light-dark(#E7E5DF,#2C302E);--heroink:light-dark(#FFFFFF,#EAF5EE)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;line-height:1.15}
+h1,h2,h3{font-family:Space Grotesk,Inter,sans-serif;margin:0;line-height:1.15}
 .num,td,input{font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
 <style>
 .wrap{display:flex;min-height:100vh}
 .side{width:244px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font:800 18px Manrope,sans-serif}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font:800 18px Space Grotesk,sans-serif}
 .logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center}
 .side nav{display:flex;flex-direction:column;gap:2px}
 .side nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;min-height:44px}
@@ -65,7 +66,7 @@ main{flex:1;padding:24px 32px 96px;max-width:1240px;margin:0 auto;width:100%;dis
 .sech h2{font-size:18px;font-weight:700}
 .lnk{color:var(--acc);font-weight:600;font-size:13px;background:none;border:0;cursor:pointer;padding:6px 0;text-decoration:none}
 .lab{font-size:13px;color:var(--mute)}
-.big{font:800 28px Manrope,sans-serif;margin-top:4px}
+.big{font:800 28px Space Grotesk,sans-serif;margin-top:4px}
 .hero{background:var(--herobg);color:var(--heroink)}
 .hero .lab{color:inherit;opacity:.8}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
@@ -92,7 +93,7 @@ main{flex:1;padding:24px 32px 96px;max-width:1240px;margin:0 auto;width:100%;dis
 .hbud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:8px}
 @media(max-width:860px){.hb{padding:8px 10px}.hb b{font-size:15px}.hchips{display:none!important}}
 .hb{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--heroink) 12%,transparent);color:inherit;cursor:pointer;font:inherit}
-.hb:hover{background:color-mix(in srgb,var(--heroink) 18%,transparent)}.hb span{font-size:12px;opacity:.85}.hb b{font:800 17px Manrope,sans-serif}
+.hb:hover{background:color-mix(in srgb,var(--heroink) 18%,transparent)}.hb span{font-size:12px;opacity:.85}.hb b{font:800 17px Space Grotesk,sans-serif}
 .hb>i{display:block;height:4px;border-radius:99px;background:color-mix(in srgb,var(--heroink) 22%,transparent);overflow:hidden}.hb>i>i{display:block;height:100%;background:var(--heroink);border-radius:99px}
 .money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.money .month{border-left:1px solid var(--line);padding-left:24px}
 .mstack{display:flex;gap:2px;height:14px;border-radius:6px;overflow:hidden}.mstack i{display:block;min-width:4px}
@@ -140,7 +141,7 @@ input.pin{width:84px;text-align:right}
 .mrow:first-child{border-top:0}
 .mrow .bar{height:6px;margin:6px 0 4px}
 .mhero .mh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--heroink) 25%,transparent)}
-.mhero .mh3 span{display:block;font-size:11px;opacity:.8}.mhero .mh3 b{font:800 15px Manrope,sans-serif}
+.mhero .mh3 span{display:block;font-size:11px;opacity:.8}.mhero .mh3 b{font:800 15px Space Grotesk,sans-serif}
 .qa{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .qa .btn{flex:none;min-height:40px;border-radius:99px;font-size:13px}
 .hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:2px 22px}.hs>*{flex:none}
@@ -178,9 +179,11 @@ details.more>summary::-webkit-details-marker{display:none}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
 </style>
+
+
 <div id="app">
  <div style="min-height:100vh;display:grid;place-items:center;padding:24px">
-  <div style="text-align:center"><div style="font:800 24px Manrope,sans-serif">Money Space</div><p style="color:#5F6670">Opening your budget…</p></div>
+  <div style="text-align:center"><div style="font:800 24px Space Grotesk,sans-serif">Money Space</div><p style="color:#5F6670">Opening your budget…</p></div>
  </div>
 </div>
 
@@ -192,7 +195,7 @@ details.more>summary::-webkit-details-marker{display:none}
 .sheet h2{font-size:20px;font-weight:800}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;z-index:3;background:var(--card);margin:-22px 0 0;padding:18px 0 8px}
 @media(max-width:860px){.shead{top:-18px;margin-top:-18px;padding-top:14px}}
-.amt{font:800 34px Manrope,sans-serif;text-align:center;border:0!important;background:transparent!important;min-height:56px!important}
+.amt{font:800 34px Space Grotesk,sans-serif;text-align:center;border:0!important;background:transparent!important;min-height:56px!important}
 .prev{background:var(--side);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px;color:var(--mute)}
 .p3 b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
@@ -201,6 +204,68 @@ details.more>summary::-webkit-details-marker{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 #toast div{background:#1F2328;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw}
 @media(max-width:860px){.scrim{align-items:flex-end;padding:0}.sheet{border-radius:22px 22px 0 0;max-height:92vh;width:100%}}
+</style>
+<style id="glass">
+/* ===== Glass theme ===== */
+:root{--bg:light-dark(#EDF1F7,#060912);--card:light-dark(rgba(255,255,255,.62),rgba(22,28,44,.55));--side:light-dark(rgba(255,255,255,.5),rgba(12,17,30,.55));--sheet:light-dark(#F7F9FC,#111726);
+ --ink:light-dark(#0E1525,#E7EDF8);--mute:light-dark(#525D72,#9AA6BC);--line:light-dark(rgba(15,23,42,.09),rgba(255,255,255,.08));--soft:light-dark(rgba(15,23,42,.05),rgba(255,255,255,.06));
+ --edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.09));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.07));
+ --acc:light-dark(#0B7471,#5EEAD4);--acc2:light-dark(#4F46E5,#818CF8);--accbg:light-dark(rgba(11,116,113,.11),rgba(94,234,212,.12));--onacc:light-dark(#FFFFFF,#03201C);
+ --glow:light-dark(rgba(11,116,113,.28),rgba(94,234,212,.32));
+ --okbg:light-dark(rgba(46,125,79,.12),rgba(124,197,154,.14));--warnbg:light-dark(rgba(196,128,0,.14),rgba(240,180,76,.14));--badbg:light-dark(rgba(178,58,37,.11),rgba(240,138,118,.14));
+ --herobg:light-dark(linear-gradient(135deg,#0B3B52 0%,#0B7471 58%,#4F46E5 140%),linear-gradient(135deg,#0B2236 0%,#0D4F57 55%,#3730A3 140%));--heroink:#FFFFFF;
+ --track:light-dark(rgba(15,23,42,.08),rgba(255,255,255,.08));--blur:blur(18px) saturate(170%)}
+html{background:var(--bg)}
+body{background:transparent;position:relative}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+ background:radial-gradient(38% 42% at 12% 8%,light-dark(rgba(45,212,191,.38),rgba(20,184,166,.22)),transparent 70%),
+ radial-gradient(34% 40% at 92% 14%,light-dark(rgba(129,140,248,.36),rgba(99,102,241,.24)),transparent 70%),
+ radial-gradient(40% 46% at 70% 96%,light-dark(rgba(56,189,248,.30),rgba(14,165,233,.16)),transparent 70%),
+ radial-gradient(30% 36% at 6% 88%,light-dark(rgba(244,114,182,.18),rgba(236,72,153,.10)),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:light-dark(.35,.5);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
+ -webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent 75%)}
+h1,h2,h3{letter-spacing:-.02em}
+.top h1{font-weight:700;letter-spacing:-.03em}
+.big,.amt,.num.big{letter-spacing:-.02em}
+/* glass surfaces */
+.card,.side,.mnav,.btn:not(.pri):not(.ghost),.tabbar,.prev{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.card{border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px light-dark(rgba(15,23,42,.04),rgba(0,0,0,.3)),0 12px 32px light-dark(rgba(15,23,42,.07),rgba(0,0,0,.35));border-radius:22px}
+.side{border-right:1px solid var(--edge);box-shadow:inset -1px 0 0 var(--hi)}
+.prev{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04));border:1px solid var(--edge)}
+.mnav{border:1px solid var(--edge);border-radius:14px}
+.btn{border-color:var(--edge);border-radius:14px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:not(.pri):not(.ghost){background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05))}
+.btn:not(.pri):not(.ghost):hover{background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1))}
+.btn.pri{background:linear-gradient(135deg,var(--acc),light-dark(#0E6A8A,#38BDF8));border-color:transparent;box-shadow:0 6px 20px var(--glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 10px 28px var(--glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 18px var(--glow)}
+.brand{letter-spacing:-.02em}
+.side nav a{position:relative;transition:background .2s,color .2s}
+.side nav a[aria-current]{background:var(--accbg);box-shadow:inset 0 0 0 1px light-dark(rgba(11,116,113,.18),rgba(94,234,212,.18))}
+.side nav a[aria-current]::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 12px var(--glow)}
+.hero{background:var(--herobg);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 44px light-dark(rgba(11,59,82,.28),rgba(0,0,0,.5));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.bar{background:var(--track)}
+.chip{border:1px solid transparent}
+.c-mute{background:var(--soft)}
+input[type=text],input[type=number],input[type=date],input[type=search],input[type=email],select,textarea,input[type=color]{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.04));border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+select option{background:light-dark(#fff,#111827);color:var(--ink)}
+table th{background:transparent!important}
+.row{border-top-color:var(--line)}
+/* mobile tab bar */
+.tabbar{background:light-dark(rgba(255,255,255,.7),rgba(12,17,30,.7));border-top:1px solid var(--edge)}
+.tabbar [aria-current]{color:var(--acc);text-shadow:0 0 14px var(--glow)}
+.tabbar .tadd{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 24px var(--glow),inset 0 1px 0 rgba(255,255,255,.3)}
+/* sheets */
+.scrim{background:light-dark(rgba(15,23,42,.28),rgba(2,4,10,.55));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{background:var(--sheet);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 30px 80px rgba(0,0,0,.3)}
+.shead{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet .shead{background:var(--sheet)}
+#toast div{background:light-dark(rgba(14,21,37,.88),rgba(231,237,248,.92));color:light-dark(#fff,#0E1525);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge)}
+@media (prefers-reduced-transparency:reduce){:root{--card:light-dark(#fff,#161C2C);--side:light-dark(#F7F9FC,#0F1422);--sheet:light-dark(#fff,#121828)}}
 </style>
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -434,12 +499,12 @@ function overview(){const m=S.month,st=monthStats(m),cur=curMonth(),past=m<cur;c
  const mainCol='var(--s3)',fundCol='var(--s1)',monCol='var(--s2)';const dLeft=m===cur?Number(monthEnd(m).slice(8))-Number(todayStr().slice(8))+1:0;
  const covM=coveredM(m),parts=[['Main Savings',main,mainCol,'#funds'],['Funds',reserved,fundCol,'#funds'],['Monthly budgets',Math.max(0,avail),monCol,'']];const pos=sum(parts.map(x=>Math.max(0,x[1])))||1;
  let h=`<section class="tophero">
- <div class="card hero sec" style="gap:14px"><div><div class="lab">${past?'Left in monthly budgets at the end of '+monthLabel(m):'Safe to spend this month'}</div><div class="num" style="font:800 40px Manrope,sans-serif;line-height:1.1;margin-top:4px">${yen(avail)}</div>
+ <div class="card hero sec" style="gap:14px"><div><div class="lab">${past?'Left in monthly budgets at the end of '+monthLabel(m):'Safe to spend this month'}</div><div class="num" style="font:800 40px Space Grotesk,sans-serif;line-height:1.1;margin-top:4px">${yen(avail)}</div>
   <div style="font-size:14px;margin-top:4px;opacity:.9">${needSal?'Your monthly budgets are empty':m===cur&&avail>0?`≈ ${yen(Math.floor(avail/dLeft))} a day for the next ${dLeft} day${dLeft>1?'s':''}`:m===cur&&avail<=0?'Nothing left in monthly budgets':st.closed?'Moved to Main Savings when the month closed':''}</div></div>
   ${needSal?`<div>${salBtn('btn')}</div>`:`<div class="hbud">${rc.map(c=>{const p=st.per[c.id],u=Math.min(1,usage(p));return `<button class="hb" data-act="catDetail" data-cat="${c.id}"><span>${esc(c.name.replace(' Expenses',''))}</span><b class="num">${yen(p.remaining)}</b><i><i style="width:${u*100}%"></i></i></button>`}).join('')}</div>`}</div>
  ${healthCard(m)}</section>
  <div class="qa m-only"><button class="btn" data-act="income">${ic('plus',15)}Income</button><button class="btn" data-act="afford">Can I afford this?</button><button class="btn" data-act="transfer">${ic('swap',15)}Transfer</button><button class="btn" data-act="recon">Reconcile</button></div>
- <section class="card money"><div class="sec" style="gap:10px"><div class="sech"><div><div class="lab">All your money</div><div class="num" style="font:800 26px Manrope,sans-serif">${yen(total)}</div></div><span class="note">${S.meta.lastImport?'Data added '+ago(S.meta.lastImport.at)+' · ':''}${lastRecon?'Matched with bank '+shortDate(lastRecon.date):'<a class="lnk" href="#preferences">Check against bank</a>'}</span></div>
+ <section class="card money"><div class="sec" style="gap:10px"><div class="sech"><div><div class="lab">All your money</div><div class="num" style="font:800 26px Space Grotesk,sans-serif">${yen(total)}</div></div><span class="note">${S.meta.lastImport?'Data added '+ago(S.meta.lastImport.at)+' · ':''}${lastRecon?'Matched with bank '+shortDate(lastRecon.date):'<a class="lnk" href="#preferences">Check against bank</a>'}</span></div>
   <div class="mstack" role="img" aria-label="${parts.map(x=>x[0]+' '+yen(x[1])).join(', ')}">${parts.filter(x=>x[1]>0).map(x=>`<i style="flex:${Math.max(x[1]/pos,0.012)};background:${x[2]}" title="${x[0]} ${yen(x[1])}"></i>`).join('')}</div>
   <div class="legend3">${parts.map(x=>`<div><span class="lg"><i style="background:${x[2]}"></i>${x[0]}</span><b class="num">${yen(x[1])}</b></div>`).join('')}</div></div>
  <div class="sec month" style="gap:10px"><div class="lab" style="font-weight:600">${m===cur?monthLabel(m)+' so far':monthLabel(m)+(st.closed?' · closed':'')}</div>
@@ -449,14 +514,14 @@ function overview(){const m=S.month,st=monthStats(m),cur=curMonth(),past=m<cur;c
  ${rl.length?`<div class="sech" style="margin-top:6px"><span class="lab" style="font-weight:600">Funds · keep growing until spent</span><a class="lnk" href="#funds">Goals &amp; details</a></div><div class="grid d-only" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))">${rl.map(c=>fundCard(c,st)).join('')}</div><div class="card m-only" style="padding-block:4px">${rl.map(c=>fundRow(c,st,m===cur)).join('')}</div>`:''}</section>`;
  const rule=ruleFor(m),entries=activeCats().map(c=>[c,rule.p[c.id]||0]).filter(e=>e[1]>0);let acc=0;const stops=entries.map(([c,p])=>{const s=acc/10;acc+=p;return `${c.color} ${s}% ${acc/10-0.3}%, var(--card) ${acc/10-0.3}% ${acc/10}%`}).join(',');
  h+=`<section class="grid wide">
- <div class="card sec"><div class="sech"><h2>Budget allocation</h2><a class="lnk" href="#allocation">Edit percentages</a></div><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center"><div class="donut" style="background:conic-gradient(${stops||'var(--soft) 0 100%'})" role="img" aria-label="Allocation chart"><div><span class="lab">Salary</span><b class="num" style="font:800 17px Manrope,sans-serif">${yen(st.T.salary||refSalary())}</b></div></div>
+ <div class="card sec"><div class="sech"><h2>Budget allocation</h2><a class="lnk" href="#allocation">Edit percentages</a></div><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center"><div class="donut" style="background:conic-gradient(${stops||'var(--soft) 0 100%'})" role="img" aria-label="Allocation chart"><div><span class="lab">Salary</span><b class="num" style="font:800 17px Space Grotesk,sans-serif">${yen(st.T.salary||refSalary())}</b></div></div>
  <div class="grow" style="min-width:180px;display:flex;flex-direction:column;gap:6px">${entries.map(([c,p])=>`<div style="display:flex;gap:8px;align-items:center;font-size:13px"><span class="dot" style="background:${c.color};border-radius:3px"></span><span class="grow">${esc(c.name)}</span><b class="num">${pf(p)}</b></div>`).join('')}</div></div></div>`;
- h+=`<div class="card sec"><h2 style="font-size:18px">Upcoming</h2><div>${upcoming().slice(0,6).map(u=>`<div class="row"><div style="width:44px;text-align:center;flex:none"><div class="note" style="font-weight:600">${u.date?monthLabel(monthOf(u.date),1).toUpperCase():''}</div><div style="font:800 18px Manrope,sans-serif">${u.date?Number(u.date.slice(8)):'–'}</div></div><div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="note">${esc(u.meta)}</div></div><span class="num" style="font-weight:600">${u.amt}</span></div>`).join('')||'<div class="empty">Nothing scheduled. Add subscriptions or goals.</div>'}</div></div></section>
+ h+=`<div class="card sec"><h2 style="font-size:18px">Upcoming</h2><div>${upcoming().slice(0,6).map(u=>`<div class="row"><div style="width:44px;text-align:center;flex:none"><div class="note" style="font-weight:600">${u.date?monthLabel(monthOf(u.date),1).toUpperCase():''}</div><div style="font:800 18px Space Grotesk,sans-serif">${u.date?Number(u.date.slice(8)):'–'}</div></div><div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="note">${esc(u.meta)}</div></div><span class="num" style="font-weight:600">${u.amt}</span></div>`).join('')||'<div class="empty">Nothing scheduled. Add subscriptions or goals.</div>'}</div></div></section>
  <section class="card sec"><div class="sech"><h2>Recent activity</h2><a class="lnk" href="#transactions">All transactions</a></div><div>${[...S.txList].filter(t=>monthOf(t.date)<=m).reverse().slice(0,6).map(t=>txRow(t,true)).join('')||'<div class="empty">No activity yet. Record your salary or an expense.</div>'}</div></section>`;
  return h}
 function budgetCard(c,st){const p=st.per[c.id],s=status(p),u=usage(p),[lbl,cls,col]=ST[s];const cur=curMonth();
  return `<div class="card sec tapcard" data-act="catDetail" data-cat="${c.id}" title="See ${esc(c.name)} history"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div class="note">Resets monthly</div></div><span class="chip ${cls}" style="flex:none">${lbl}</span></div>
- <div><div class="lab">Safe to spend</div><div class="num" style="font:800 26px Manrope,sans-serif;color:${p.remaining<0?'var(--bad)':'inherit'}">${yen(p.remaining)}</div></div>
+ <div><div class="lab">Safe to spend</div><div class="num" style="font:800 26px Space Grotesk,sans-serif;color:${p.remaining<0?'var(--bad)':'inherit'}">${yen(p.remaining)}</div></div>
  <div class="bar" role="img" aria-label="${pctTxt(p)} used"><i style="width:${Math.min(100,u*100)}%;background:${col}"></i></div>
  <div class="num" style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${yen(p.spent)} spent of ${yen(p.budget)}</span><b style="color:var(--ink)">${pctTxt(p)}</b></div>
  <div class="note">${esc(budgetSrc(c,p,S.month))}</div>${st.closed&&p.sweepOut?`<div class="note" style="color:var(--ok)">${yen(p.sweepOut)} moved to Main Savings</div>`:''}
@@ -482,15 +547,15 @@ function fundCard(c,st){const p=st.per[c.id],bal=p.end,inn=p.alloc+p.open+p.tin+
  const [lbl,cls]=bal<0?['Overspent','c-bad']:bal===0?['Empty','c-mute']:g&&g.target&&bal>=g.target?['Goal reached','c-ok']:['Saving','c-ok'];
  const gp=g&&g.target?Math.min(100,Math.max(0,bal/g.target*100)):0;
  return `<div class="card sec tapcard" data-act="catDetail" data-cat="${c.id}" title="See ${esc(c.name)} history"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div class="note">Rolls over</div></div><span class="chip ${cls}">${lbl}</span></div>
- <div><div class="lab">Available</div><div class="num" style="font:800 26px Manrope,sans-serif;color:${bal<0?'var(--bad)':'inherit'}">${yen(bal)}</div></div>
+ <div><div class="lab">Available</div><div class="num" style="font:800 26px Space Grotesk,sans-serif;color:${bal<0?'var(--bad)':'inherit'}">${yen(bal)}</div></div>
  ${g&&g.target?`<div class="bar" role="img" aria-label="${Math.round(gp)}% of goal"><i style="width:${gp}%;background:${c.color}"></i></div><div class="num" style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${esc(g.name||'Goal')}: ${yen(g.target)}</span><b style="color:var(--ink)">${Math.round(gp)}%</b></div>`
  :`<div class="bar" role="img" aria-label="${Math.round(u*100)}% used this month"><i style="width:${Math.min(100,u*100)}%;background:${c.color}"></i></div><div class="num" style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${yen(out)} used this month</span><b style="color:var(--ink)">${Math.round(u*100)}%</b></div>`}
  <div class="note num">${monthLabel(S.month,1)}: +${yen(inn)} in${out?' · −'+yen(out)+' out':''}${p.start?' · '+yen(p.start)+' carried over':''}</div>
  ${S.month===curMonth()?coverBtn(c)+`<button class="btn sm" data-act="expense" data-cat="${c.id}">${ic('plus',14)}Expense</button>`:''}</div>`}
 function fundRow(c,st,live){const p=st.per[c.id],bal=p.end,out=p.spent+p.tout,base=Math.max(p.budget,0),u=base>0?out/base:0,g=c.goal,gp=g&&g.target?Math.min(100,Math.max(0,bal/g.target*100)):0;const tag='button';
- return `<${tag} class="mrow" data-act="catDetail" data-cat="${c.id}" aria-label="${esc(c.name)} history"><span class="cic" style="background:${c.color}55">${ic(c.icon,17)}</span><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</b><b class="num" style="font:800 17px Manrope,sans-serif;color:${bal<0?'var(--bad)':'inherit'}">${yen(bal)}</b></div><div class="bar"><i style="width:${g&&g.target?gp:Math.min(100,u*100)}%;background:${c.color}"></i></div><div class="note num" style="display:flex;justify-content:space-between"><span>${g&&g.target?esc(g.name||'Goal')+' '+yen(g.target):'+'+yen(p.alloc+p.open+p.tin+p.adj)+' this month'}</span><span>${g&&g.target?Math.round(gp)+'% of goal':out?yen(out)+' used':'Rolls over'}</span></div></div></${tag}>`}
+ return `<${tag} class="mrow" data-act="catDetail" data-cat="${c.id}" aria-label="${esc(c.name)} history"><span class="cic" style="background:${c.color}55">${ic(c.icon,17)}</span><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</b><b class="num" style="font:800 17px Space Grotesk,sans-serif;color:${bal<0?'var(--bad)':'inherit'}">${yen(bal)}</b></div><div class="bar"><i style="width:${g&&g.target?gp:Math.min(100,u*100)}%;background:${c.color}"></i></div><div class="note num" style="display:flex;justify-content:space-between"><span>${g&&g.target?esc(g.name||'Goal')+' '+yen(g.target):'+'+yen(p.alloc+p.open+p.tin+p.adj)+' this month'}</span><span>${g&&g.target?Math.round(gp)+'% of goal':out?yen(out)+' used':'Rolls over'}</span></div></div></${tag}>`}
 function budgetRow(c,st,live){const p=st.per[c.id],s=status(p),u=usage(p),col=ST[s][2];const tag='button';
- return `<${tag} class="mrow" data-act="catDetail" data-cat="${c.id}" aria-label="${esc(c.name)} history"><span class="cic" style="background:${c.color}55">${ic(c.icon,17)}</span><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px">${esc(c.name)}</b><b class="num" style="font:800 17px Manrope,sans-serif;color:${p.remaining<0?'var(--bad)':'inherit'}">${yen(p.remaining)}</b></div><div class="bar"><i style="width:${Math.min(100,u*100)}%;background:${col}"></i></div><div class="note num" style="display:flex;justify-content:space-between"><span>${yen(p.spent)} of ${yen(p.budget)}</span><span style="color:${s==='bad'?'var(--bad)':s==='warn'?'var(--warn)':'inherit'};font-weight:600">${s==='bad'?'Over budget':s==='none'?'Waiting for salary':Math.round(u*100)+'% used'}</span></div><div class="note" style="white-space:normal;font-size:12px">${esc(budgetSrc(c,p,st===monthStats(S.month)?S.month:S.month))}</div></div></${tag}>`}
+ return `<${tag} class="mrow" data-act="catDetail" data-cat="${c.id}" aria-label="${esc(c.name)} history"><span class="cic" style="background:${c.color}55">${ic(c.icon,17)}</span><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px">${esc(c.name)}</b><b class="num" style="font:800 17px Space Grotesk,sans-serif;color:${p.remaining<0?'var(--bad)':'inherit'}">${yen(p.remaining)}</b></div><div class="bar"><i style="width:${Math.min(100,u*100)}%;background:${col}"></i></div><div class="note num" style="display:flex;justify-content:space-between"><span>${yen(p.spent)} of ${yen(p.budget)}</span><span style="color:${s==='bad'?'var(--bad)':s==='warn'?'var(--warn)':'inherit'};font-weight:600">${s==='bad'?'Over budget':s==='none'?'Waiting for salary':Math.round(u*100)+'% used'}</span></div><div class="note" style="white-space:normal;font-size:12px">${esc(budgetSrc(c,p,st===monthStats(S.month)?S.month:S.month))}</div></div></${tag}>`}
 function upcoming(){const t=todayStr(),lim=addDays(t,60),out=[];
  for(const s of S.meta.subs)if(s.status==='active'&&s.next&&s.next<=lim)out.push({date:s.next,name:s.name,meta:'Subscription · '+(s.pay||'')+(s.auto?' · auto':''),amt:(s.cur!=='JPY'?'≈':'')+yen(jpy(s.cost,s.cur,s.rate))});
  for(const r of S.meta.recurring)if(r.active!==false&&r.next&&r.next<=lim)out.push({date:r.next,name:r.name||catById(r.cat).name,meta:'Recurring · '+catById(r.cat).name,amt:yen(r.amt)});
@@ -531,7 +596,7 @@ function fundsPage(){const cur=curMonth(),L=latest(),m=S.month;const rl=activeCa
  for(const c of rl){const b=L[c.id]||0,mc=contrib(c.id),g=c.goal,p=monthStats(m).per[c.id];
   let gb='';if(g&&g.target){const pc=Math.min(100,Math.max(0,b/g.target*100)),short=Math.max(0,g.target-b);const n=g.date?Math.max(1,monthsBetween(cur,monthOf(g.date))+(salaryIn(cur)?0:1)):0;const need=g.date?Math.ceil(short/n):0;const eta=short<=0?'Reached':mc>0?monthLabel(addMonths(cur,Math.ceil(short/mc)+(salaryIn(cur)?0:-1))):'Never at 0%';
    gb=`<div class="prev"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g.name||'Goal')}</b><span class="num">${yen(b)} / ${yen(g.target)}</span></div><div class="bar"><i style="width:${pc}%;background:${c.color}"></i></div><div class="p3"><div>Progress<b>${Math.round(pc)}%</b></div><div>Needed/mo${g.date?' by '+monthLabel(monthOf(g.date)):''}<b>${g.date?yen(need):'–'}</b></div><div>Projected<b>${eta}</b></div></div>${g.date&&need>mc&&short>0?`<div class="note" style="color:var(--warn)">Current pace (${yen(mc)}/mo) is short by ${yen(need-mc)}/mo.</div>`:''}</div>`}
-  h+=`<div class="card sec"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div class="grow"><div style="font-weight:700">${esc(c.name)}</div><div class="note">${pf(ruleFor(cur).p[c.id]||0)} · +${yen(mc)}/mo${c.id==='emergency'?' · no cap, keeps growing':''}</div></div><div class="num" style="font:800 22px Manrope,sans-serif">${yen(b)}</div></div>
+  h+=`<div class="card sec"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div class="grow"><div style="font-weight:700">${esc(c.name)}</div><div class="note">${pf(ruleFor(cur).p[c.id]||0)} · +${yen(mc)}/mo${c.id==='emergency'?' · no cap, keeps growing':''}</div></div><div class="num" style="font:800 22px Space Grotesk,sans-serif">${yen(b)}</div></div>
   <div class="note num">${monthLabel(m,1)}: +${yen(p.alloc+p.tin+p.open)} in · ${yen(p.spent+p.tout)} out</div>${gb}
   <div class="chips fbtns">${c.id!=='emergency'?`<button class="btn sm" data-act="goal" data-cat="${c.id}"><span class="d-only">${g&&g.target?'Edit goal':'Set a goal'}</span><span class="m-only">Goal</span></button>`:''}<button class="btn sm" data-act="expense" data-cat="${c.id}">Spend</button><button class="btn sm" data-act="transfer" data-from="${c.id}">Transfer</button><button class="btn sm" data-act="afford" data-cat="${c.id}"><span class="d-only">Can I afford…</span><span class="m-only">Afford?</span></button></div></div>`}
  h+=`</div></section>`;return h}
@@ -562,7 +627,7 @@ function allocRow(c,i,now,ref){const p=S.ad.p[c.id]||0,old=now.p[c.id]||0,ch=!c.
  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="step"><button class="ibtn" data-act="pctStep" data-cat="${c.id}" data-d="-5" aria-label="Decrease ${esc(c.name)}">${ic('minus',16)}</button><input class="pin" type="number" min="0" max="100" step="0.5" id="mpct-${c.id}" data-pct="${c.id}" value="${p/10}" aria-label="${esc(c.name)} percentage" style="width:72px;text-align:center"><button class="ibtn" data-act="pctStep" data-cat="${c.id}" data-d="5" aria-label="Increase ${esc(c.name)}">${ic('plus',16)}</button><span>%</span></div>${ch?`<span class="note">was ${pf(old)}</span>`:''}
  <span class="grow"></span><button class="ibtn" data-act="lock" data-cat="${c.id}" aria-label="${c.locked||isMain?'Unlock':'Lock'} ${esc(c.name)}" style="color:${c.locked||isMain?'var(--acc)':''}">${ic(c.locked||isMain?'lock':'unlock',17)}</button><button class="ibtn" data-act="catMenu" data-cat="${c.id}" aria-label="More options for ${esc(c.name)}">${ic('menu',17)}</button></div></div>`}
 function adBox(){const tot=adSum(),diff=1000-tot,opts=activeCats().filter(c=>c.id!=='main').map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
- return `<div class="sech"><h2>Total</h2><b class="num" style="font:800 24px Manrope,sans-serif;color:${diff?'var(--bad)':'var(--ok)'}">${pf(tot)}</b></div>
+ return `<div class="sech"><h2>Total</h2><b class="num" style="font:800 24px Space Grotesk,sans-serif;color:${diff?'var(--bad)':'var(--ok)'}">${pf(tot)}</b></div>
  ${diff?`<div class="banner c-warn"><span class="grow">${diff>0?pf(diff)+' left to assign':pf(-diff)+' over 100%'}. Balance it:</span></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f grow" style="min-width:160px">Take/give the difference with<select id="balWith">${opts}</select></label><button class="btn" data-act="balWith">Apply</button></div>
  <button class="btn" data-act="spread">Spread across unlocked categories</button><p class="note" style="margin:0">Spreading never touches Main Savings, locked categories or the ones you just edited.</p>`:'<p class="note" style="margin:0">Allocations add up to exactly 100%.</p>'}`}
@@ -668,7 +733,7 @@ function guideSection(){const cur=curMonth(),ml=monthLabel(cur,1),hasSal=salaryI
   {done:recon,t:'Check against your bank once a month',d:"Use <b>Reconcile</b> below: type your real bank + cash total. Any difference is recorded as an adjustment so the app matches reality.",a:`<button class="btn sm" data-act="recon">Reconcile now</button>`},
   {done:standalone,t:'Put it on your phone',d:'iPhone: Safari → Share → <b>Add to Home Screen</b>. Android: Chrome → ⋮ → <b>Install app</b>. It opens full screen like an app.'}];
  const n=steps.filter(x=>x.done!=null).length,d=steps.filter(x=>x.done).length;
- return `<section class="card sec" id="guide"><details ${S.openGuide||!hasSal?'open':''} class="more" data-guide="1"><summary style="color:var(--ink);font-size:18px;font:700 18px Manrope,sans-serif;justify-content:space-between;gap:12px"><span>Guide: how to use Money Space</span><span class="chip ${d===n?'c-ok':'c-mute'}">${d}/${n} done</span></summary>
+ return `<section class="card sec" id="guide"><details ${S.openGuide||!hasSal?'open':''} class="more" data-guide="1"><summary style="color:var(--ink);font-size:18px;font:700 18px Space Grotesk,sans-serif;justify-content:space-between;gap:12px"><span>Guide: how to use Money Space</span><span class="chip ${d===n?'c-ok':'c-mute'}">${d}/${n} done</span></summary>
  <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column">${steps.map((x,i)=>`<li class="row" style="align-items:flex-start;cursor:default"><span class="cic" style="background:${x.done?'var(--okbg)':x.done===false?'var(--warnbg)':'var(--soft)'};color:${x.done?'var(--ok)':x.done===false?'var(--warn)':'var(--mute)'};width:30px;height:30px;font-weight:700;font-size:13px">${x.done?ic('check',16):i+1}</span><div class="grow" style="white-space:normal"><b style="display:block">${x.t}</b><div class="note" style="font-size:14px;white-space:normal;overflow:visible;line-height:1.5">${x.d}</div>${x.a?`<div style="margin-top:8px">${x.a}</div>`:''}</div></li>`).join('')}</ol></details></section>`}
 function prefsPage(){const L=latest(),tracked=sum(Object.values(L));return `${guideSection()}<section class="grid wide"><div class="card sec"><h2 style="font-size:18px">Reconcile balances</h2><p class="note" style="margin:0">Compare what Money Space tracks with your real bank and cash total. Any difference is recorded as an adjustment, not income or spending.</p><div class="strip"><div><div class="lab">Tracked total</div><div class="v num">${yen(tracked)}</div></div></div><button class="btn pri" data-act="recon">Reconcile now</button>
  ${S.meta.recon.slice(-5).reverse().map(r=>`<div class="row"><span class="grow">${shortDate(r.date)}</span><span class="note num">actual ${yen(r.actual)}</span><b class="num">${syen(r.diff)}</b></div>`).join('')}</div>
@@ -684,15 +749,15 @@ function setupInit(){if(S.setup)return;const alloc={},pcts={};DEFAULT_CATS.forEa
 function setupView(){setupInit();const s=S.setup;let body='';
  if(s.step===1){const tot=parseYen(s.total),used=sum(Object.values(s.alloc).map(parseYen)),left=tot-used;
   const lsd=S.mode==='supa'?localBackup():null;body=`${lsd?`<div class="banner" style="background:var(--accbg)"><span class="grow">Found a budget saved in this browser (${lsd.tx.length} transactions). Move it to your account?</span><button class="btn sm pri" data-act="importLocal">Use it</button></div>`:''}<div class="lab" style="font-weight:600">Step 1 of 3 · Money you already have</div><h1 style="font-size:26px">Organize your current savings</h1><p class="note" style="margin:0">This only organizes money you already have. Salary percentages come next and apply to new income.</p>
-  <label class="f">Current total savings (bank + cash)<input type="text" inputmode="numeric" id="sTotal" data-s="total" value="${esc(s.total)}" placeholder="¥0" style="font:800 22px Manrope,sans-serif;min-height:56px"></label>
-  <div class="card sec" style="box-shadow:none;border:1px solid var(--line)"><div class="sech"><span class="lab">Unallocated</span><b class="num" id="sLeft" style="font:800 20px Manrope,sans-serif;color:${left<0?'var(--bad)':left>0?'var(--warn)':'var(--ok)'}">${yen(left)}</b></div><button class="lnk" data-act="sRest" style="align-self:flex-start">Put the rest in Main Savings</button>
+  <label class="f">Current total savings (bank + cash)<input type="text" inputmode="numeric" id="sTotal" data-s="total" value="${esc(s.total)}" placeholder="¥0" style="font:800 22px Space Grotesk,sans-serif;min-height:56px"></label>
+  <div class="card sec" style="box-shadow:none;border:1px solid var(--line)"><div class="sech"><span class="lab">Unallocated</span><b class="num" id="sLeft" style="font:800 20px Space Grotesk,sans-serif;color:${left<0?'var(--bad)':left>0?'var(--warn)':'var(--ok)'}">${yen(left)}</b></div><button class="lnk" data-act="sRest" style="align-self:flex-start">Put the rest in Main Savings</button>
   ${DEFAULT_CATS.map(c=>`<div class="row"><span class="dot" style="background:${c.color}"></span><label for="sa-${c.id}" class="grow" style="font-weight:600">${c.name}<div class="note" style="font-weight:400">${c.behavior==='reset'?'Monthly budget (unused moves to savings)':c.behavior==='protected'?'Protected savings':'Accumulating fund'}</div></label><input type="text" inputmode="numeric" id="sa-${c.id}" data-sa="${c.id}" value="${esc(s.alloc[c.id])}" placeholder="0" style="width:130px;text-align:right"></div>`).join('')}</div>
   <div class="sfoot"><button class="btn pri" data-act="sNext" id="sNext" ${left===0?'':'disabled'}>${left===0?'Continue':left>0?'Allocate '+yen(left)+' more':'Over by '+yen(-left)}</button></div>`}
  else if(s.step===2){const tot=sum(Object.values(s.pcts));
   body=`<div class="lab" style="font-weight:600">Step 2 of 3 · New income</div><h1 style="font-size:26px">How should each salary be split?</h1><p class="note" style="margin:0">Starting percentages — you can change them any time. Bonuses and other income go 100% to Main Savings.</p>
   <label class="f">Expected monthly salary (take-home)<input type="text" inputmode="numeric" id="sSalary" data-s="salary" value="${esc(s.salary)}"></label>
   <div class="card" style="box-shadow:none;border:1px solid var(--line);padding:6px 16px">${DEFAULT_CATS.map(c=>`<div class="row"><span class="dot" style="background:${c.color}"></span><label for="sp-${c.id}" class="grow" style="font-weight:600">${c.name}</label><span class="note num" id="spy-${c.id}">${yen(Math.round(parseYen(s.salary)*s.pcts[c.id]/1000))}</span><input type="number" step="0.5" min="0" max="100" id="sp-${c.id}" data-sp="${c.id}" value="${s.pcts[c.id]/10}" style="width:90px;text-align:right"> %</div>`).join('')}</div>
-  <div class="sech"><span class="lab">Total</span><b id="sPctTot" class="num" style="font:800 20px Manrope,sans-serif;color:${tot===1000?'var(--ok)':'var(--bad)'}">${pf(tot)}</b></div>
+  <div class="sech"><span class="lab">Total</span><b id="sPctTot" class="num" style="font:800 20px Space Grotesk,sans-serif;color:${tot===1000?'var(--ok)':'var(--bad)'}">${pf(tot)}</b></div>
   <div class="sfoot"><button class="btn ghost" data-act="sBack">Back</button><button class="btn pri" data-act="sNext" id="sNext2" ${tot===1000?'':'disabled'}>Continue</button></div>`}
  else{body=`<div class="lab" style="font-weight:600">Step 3 of 3 · Optional</div><h1 style="font-size:26px">Money for this month's budgets</h1><p class="note" style="margin:0">If your salary is paid at the end of the month, the salary you live on this month was paid last month and is already in your savings. Leave this empty and use <b>Fill budgets from starting money</b> on the next screen. Only enter a salary here if it is <b>not</b> part of the savings you entered in step 1.</p>
   <div class="fg"><label class="f">Salary deposited<input type="text" inputmode="numeric" id="sSalNow" data-s="salNow" value="${esc(s.salNow)}" placeholder="e.g. 186,400"></label><label class="f">Date<input type="date" id="sSalDate" data-s="salDate" value="${esc(s.salDate)}"></label></div>
@@ -796,7 +861,7 @@ function affordModal(){const m=S.modal,L=latest(),st=monthStats(curMonth());cons
 function affLive(){const r=affordCalc(),m=S.modal;const what=esc(m.name.trim()||'it');if(!(r.cost>0))return'<div class="prev"><div class="note">Enter a cost to see if you can afford it.</div></div>';
  const ok=r.after>=0,pct=Math.max(0,Math.min(100,r.bal/r.cost*100));const pd=d=>shortDate(d);const ml=d=>monthLabel(monthOf(d));
  let h=`<div class="prev" style="gap:12px"><div style="display:flex;gap:12px;align-items:center"><span class="cic" style="width:44px;height:44px;border-radius:50%;background:${ok?'var(--okbg)':r.reset?'var(--badbg)':'var(--warnbg)'};color:${ok?'var(--ok)':r.reset?'var(--bad)':'var(--warn)'}">${ic(ok?'check':r.reset?'x':'repeat',20)}</span>
-  <div class="grow"><div style="font:800 19px Manrope,sans-serif">${ok?`Yes — you can afford ${what}`:r.reset?'Not from a monthly budget':`Not yet — ${yen(r.short)} to go`}</div><div class="note" style="font-size:14px">${ok?`${esc(r.c.name)} keeps ${yen(r.after)} after buying.`:r.reset?`${esc(r.c.name)} has ${yen(r.bal)} left this month and resets each month, so it can't save up.`:`${esc(r.c.name)} has ${yen(r.bal)} of ${yen(r.cost)}.`}</div></div></div>
+  <div class="grow"><div style="font:800 19px Space Grotesk,sans-serif">${ok?`Yes — you can afford ${what}`:r.reset?'Not from a monthly budget':`Not yet — ${yen(r.short)} to go`}</div><div class="note" style="font-size:14px">${ok?`${esc(r.c.name)} keeps ${yen(r.after)} after buying.`:r.reset?`${esc(r.c.name)} has ${yen(r.bal)} left this month and resets each month, so it can't save up.`:`${esc(r.c.name)} has ${yen(r.bal)} of ${yen(r.cost)}.`}</div></div></div>
   ${r.reset?'':`<div><div class="bar" style="height:12px"><i style="width:${pct}%;background:${ok?'var(--ok)':r.c.color}"></i></div><div class="note num" style="display:flex;justify-content:space-between;margin-top:4px"><span>${yen(Math.max(0,r.bal))} saved</span><span>${Math.round(pct)}%</span><span>${yen(r.cost)} needed</span></div></div>`}</div>`;
  if(ok){h+=`<div class="sfoot">${isRoll(r.c)&&r.c.id!=='emergency'?`<button class="btn" data-act="affGoal">Save as goal</button>`:''}<button class="btn pri" data-act="affSpend">Record the purchase</button></div>`;return h}
  if(r.reset){h+=`<p class="note" style="margin:0;font-size:14px">For bigger purchases, pick a fund that rolls over, like <b>Big-Ticket Purchases</b> or <b>Vacation Fund</b>, in “Pay from”.</p><div class="sfoot"><button class="btn pri" data-act="closeModal">OK</button></div>`;return h}
@@ -886,12 +951,12 @@ function health(m){const cur=curMonth(),live=m===cur,st=monthStats(m),rc=activeC
  const score=sum(F.map(x=>x.pts));const [label,cls,col]=score>=75?['Healthy','c-ok','var(--ok)']:score>=50?['Okay','c-warn','var(--warn)']:['Needs attention','c-bad','var(--bad)'];return{score,label,cls,col,F,live}}
 function healthCard(m){const h=health(m);const weak=h.F.filter(x=>x.st!=='good').sort((a,b)=>(b.max-b.pts)-(a.max-a.pts));const sicon=st=>st==='good'?`<span style="color:var(--ok)">${ic('check',14)}</span>`:`<b style="color:${st==='bad'?'var(--bad)':'var(--warn)'};width:14px;display:inline-block;text-align:center">!</b>`;
  return `<section class="card tapcard sec" data-act="health" style="gap:14px" title="See what makes up your health score"><div style="display:flex;gap:14px;align-items:center">
- <div style="width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(${h.col} ${h.score}%,var(--soft) 0);display:grid;place-items:center" role="img" aria-label="Health score ${h.score} out of 100"><div style="width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 18px Manrope,sans-serif">${h.score}</div></div>
+ <div style="width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(${h.col} ${h.score}%,var(--soft) 0);display:grid;place-items:center" role="img" aria-label="Health score ${h.score} out of 100"><div style="width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 18px Space Grotesk,sans-serif">${h.score}</div></div>
  <div class="grow" style="min-width:200px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="font-size:18px">Financial health</h2><span class="chip ${h.cls}">${h.label}</span><span class="note">${h.live?'so far this month':monthLabel(m)}</span></div>
  <div class="note" style="font-size:14px;margin-top:4px">${weak.length?`${sicon(weak[0].st)} ${esc(weak[0].tip)}`:`${sicon('good')} All checks look good.`}</div></div></div>
  <div class="hchips" style="display:flex;gap:6px;flex-wrap:wrap">${h.F.map(x=>`<span class="chip ${x.st==='good'?'c-ok':x.st==='ok'?'c-warn':'c-bad'}">${x.st==='good'?'✓':'!'} ${esc(x.chip)}</span>`).join('')}</div><span class="lnk" style="padding:0;align-self:flex-start">See breakdown →</span></section>`}
 function healthModal(){const m=S.month,h=health(m);
- return `${head('Financial health')}<div style="display:flex;gap:14px;align-items:center"><div style="font:800 40px Manrope,sans-serif;color:${h.col};flex:none;white-space:nowrap;line-height:1">${h.score}<span class="note" style="font-size:16px">/100</span></div><div><span class="chip ${h.cls}">${h.label}</span><div class="note" style="margin-top:4px">${h.live?'So far in '+monthLabel(m):monthLabel(m)} · 75+ Healthy · 50–74 Okay · below 50 Needs attention</div></div></div>
+ return `${head('Financial health')}<div style="display:flex;gap:14px;align-items:center"><div style="font:800 40px Space Grotesk,sans-serif;color:${h.col};flex:none;white-space:nowrap;line-height:1">${h.score}<span class="note" style="font-size:16px">/100</span></div><div><span class="chip ${h.cls}">${h.label}</span><div class="note" style="margin-top:4px">${h.live?'So far in '+monthLabel(m):monthLabel(m)} · 75+ Healthy · 50–74 Okay · below 50 Needs attention</div></div></div>
  <div>${h.F.map(x=>`<div class="row hrow" style="align-items:flex-start;cursor:default"><span class="chip ${x.st==='good'?'c-ok':x.st==='ok'?'c-warn':'c-bad'}" style="margin-top:2px">${x.pts}/${x.max}</span><div class="grow" style="white-space:normal"><b>${esc(x.name)}</b><div class="num" style="font-size:14px">${esc(x.value)}</div><div class="note" style="white-space:normal">${esc(x.tip)}</div></div></div>`).join('')}</div>
  <p class="note" style="margin:0">A simple guide from your own numbers, not financial advice. It updates as you record transactions.</p><div class="sfoot"><button class="btn pri" data-act="closeModal">Got it</button></div>`}
 function catDetailModal(){const c=catById(S.modal.cat),m=S.month,st=monthStats(m),p=st.per[c.id],reset=isReset(c),main=c.id==='main';
