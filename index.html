@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121413);--card:light-dark(#FFFFFF,#1B1E1D);--side:light-dark(#FBFAF7,#161918);--ink:light-dark(#1F2328,#E8EAE6);--mute:light-dark(#5F6670,#A3AAA6);--line:light-dark(#ECEAE4,#2A2E2C);--soft:light-dark(#F1F0EB,#242827);--acc:light-dark(#2F6B4F,#7CC59A);--accbg:light-dark(#E9F2EC,#1E3328);--onacc:light-dark(#FFFFFF,#0E1A14);--ok:light-dark(#2E7D4F,#7CC59A);--okbg:light-dark(#E6F4EA,#1E3328);--warn:light-dark(#8A5600,#F0B44C);--warnbg:light-dark(#FDF1DC,#3A2E17);--bad:light-dark(#B23A25,#F08A76);--badbg:light-dark(#FBE6E2,#3D2420)}
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121413);--card:light-dark(#FFFFFF,#1B1E1D);--side:light-dark(#FBFAF7,#161918);--ink:light-dark(#1F2328,#E8EAE6);--mute:light-dark(#5F6670,#A3AAA6);--line:light-dark(#ECEAE4,#2A2E2C);--soft:light-dark(#F1F0EB,#242827);--acc:light-dark(#2F6B4F,#7CC59A);--accbg:light-dark(#E9F2EC,#1E3328);--onacc:light-dark(#FFFFFF,#0E1A14);--ok:light-dark(#2E7D4F,#7CC59A);--okbg:light-dark(#E6F4EA,#1E3328);--warn:light-dark(#8A5600,#F0B44C);--warnbg:light-dark(#FDF1DC,#3A2E17);--bad:light-dark(#B23A25,#F08A76);--badbg:light-dark(#FBE6E2,#3D2420);--herobg:light-dark(#2F6B4F,#1E4433);--heroink:light-dark(#FFFFFF,#EAF5EE)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -66,14 +66,14 @@ main{flex:1;padding:24px 32px 96px;max-width:1240px;margin:0 auto;width:100%;dis
 .lnk{color:var(--acc);font-weight:600;font-size:13px;background:none;border:0;cursor:pointer;padding:6px 0;text-decoration:none}
 .lab{font-size:13px;color:var(--mute)}
 .big{font:800 28px Manrope,sans-serif;margin-top:4px}
-.hero{background:var(--acc);color:var(--onacc)}
+.hero{background:var(--herobg);color:var(--heroink)}
 .hero .lab{color:inherit;opacity:.8}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;flex:none}
 .c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-mute{background:var(--soft);color:var(--mute)}
 .dot{width:10px;height:10px;border-radius:99px;flex:none;display:inline-block}
-.cic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;color:#1F2328}
+.cic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;color:light-dark(#1F2328,#F1F3F0)}
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .grow{flex:1}
@@ -113,7 +113,7 @@ input.pin{width:84px;text-align:right}
 .mrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:inherit}
 .mrow:first-child{border-top:0}
 .mrow .bar{height:6px;margin:6px 0 4px}
-.mhero .mh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+.mhero .mh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--heroink) 25%,transparent)}
 .mhero .mh3 span{display:block;font-size:11px;opacity:.8}.mhero .mh3 b{font:800 15px Manrope,sans-serif}
 .qa{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .qa .btn{flex:none;min-height:40px;border-radius:99px;font-size:13px}
@@ -411,7 +411,7 @@ function overview(){const m=S.month,st=monthStats(m),cur=curMonth(),past=m<cur;c
  <div class="card sec"><div class="sech"><h2>Recent activity</h2><a class="lnk" href="#transactions">All transactions</a></div><div>${[...S.txList].filter(t=>monthOf(t.date)<=m).reverse().slice(0,6).map(t=>txRow(t,true)).join('')||'<div class="empty">No activity yet. Record your salary or an expense.</div>'}</div></div></section>`;
  return h}
 function budgetCard(c,st){const p=st.per[c.id],s=status(p),u=usage(p),[lbl,cls,col]=ST[s];const cur=curMonth();
- return `<div class="card sec"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div><div style="font-weight:600">${esc(c.name)}</div><div class="note">Gets ${pf(ruleFor(S.month).p[c.id]||0)} of each salary · resets monthly</div></div></div><span class="chip ${cls}">${lbl}</span></div>
+ return `<div class="card sec"><div style="display:flex;gap:10px;align-items:center"><span class="cic" style="background:${c.color}55">${ic(c.icon)}</span><div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div class="note">Resets monthly</div></div><span class="chip ${cls}" style="flex:none">${lbl}</span></div>
  <div><div class="lab">Safe to spend</div><div class="num" style="font:800 26px Manrope,sans-serif;color:${p.remaining<0?'var(--bad)':'inherit'}">${yen(p.remaining)}</div></div>
  <div class="bar" role="img" aria-label="${pctTxt(p)} used"><i style="width:${Math.min(100,u*100)}%;background:${col}"></i></div>
  <div class="num" style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${yen(p.spent)} spent of ${yen(p.budget)}</span><b style="color:var(--ink)">${pctTxt(p)}</b></div>
