@@ -95,7 +95,7 @@ main{flex:1;padding:24px 32px 96px;max-width:1240px;margin:0 auto;width:100%;dis
 .hb:hover{background:color-mix(in srgb,var(--heroink) 18%,transparent)}.hb span{font-size:12px;opacity:.85}.hb b{font:800 17px Manrope,sans-serif}
 .hb>i{display:block;height:4px;border-radius:99px;background:color-mix(in srgb,var(--heroink) 22%,transparent);overflow:hidden}.hb>i>i{display:block;height:100%;background:var(--heroink);border-radius:99px}
 .money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.money .month{border-left:1px solid var(--line);padding-left:24px}
-.stack{display:flex;gap:2px;height:14px;border-radius:6px;overflow:hidden}.stack i{display:block;min-width:4px}
+.mstack{display:flex;gap:2px;height:14px;border-radius:6px;overflow:hidden}.mstack i{display:block;min-width:4px}
 .legend3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.legend3>div{display:flex;flex-direction:column;gap:2px}.legend3 .lg{white-space:nowrap}.legend3 b{font-size:15px}
 .m4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.m4>div{display:flex;flex-direction:column;gap:2px}.m4 b{font-size:18px}
 @media(max-width:1100px){.tophero{grid-template-columns:1fr}}
@@ -440,7 +440,7 @@ function overview(){const m=S.month,st=monthStats(m),cur=curMonth(),past=m<cur;c
  ${healthCard(m)}</section>
  <div class="qa m-only"><button class="btn" data-act="income">${ic('plus',15)}Income</button><button class="btn" data-act="afford">Can I afford this?</button><button class="btn" data-act="transfer">${ic('swap',15)}Transfer</button><button class="btn" data-act="recon">Reconcile</button></div>
  <section class="card money"><div class="sec" style="gap:10px"><div class="sech"><div><div class="lab">All your money</div><div class="num" style="font:800 26px Manrope,sans-serif">${yen(total)}</div></div><span class="note">${S.meta.lastImport?'Data added '+ago(S.meta.lastImport.at)+' · ':''}${lastRecon?'Matched with bank '+shortDate(lastRecon.date):'<a class="lnk" href="#preferences">Check against bank</a>'}</span></div>
-  <div class="stack" role="img" aria-label="${parts.map(x=>x[0]+' '+yen(x[1])).join(', ')}">${parts.filter(x=>x[1]>0).map(x=>`<i style="flex:${Math.max(x[1]/pos,0.012)};background:${x[2]}" title="${x[0]} ${yen(x[1])}"></i>`).join('')}</div>
+  <div class="mstack" role="img" aria-label="${parts.map(x=>x[0]+' '+yen(x[1])).join(', ')}">${parts.filter(x=>x[1]>0).map(x=>`<i style="flex:${Math.max(x[1]/pos,0.012)};background:${x[2]}" title="${x[0]} ${yen(x[1])}"></i>`).join('')}</div>
   <div class="legend3">${parts.map(x=>`<div><span class="lg"><i style="background:${x[2]}"></i>${x[0]}</span><b class="num">${yen(x[1])}</b></div>`).join('')}</div></div>
  <div class="sec month" style="gap:10px"><div class="lab" style="font-weight:600">${m===cur?monthLabel(m)+' so far':monthLabel(m)+(st.closed?' · closed':'')}</div>
   <div class="m4"><div><span class="lab">Income</span><b class="num">${yen(st.T.income)}</b></div><div><span class="lab">Spent</span><b class="num">${yen(st.T.net)}</b></div><div><span class="lab">Added to Main Savings</span><b class="num" style="color:${mg>=0?'var(--ok)':'var(--bad)'}">${syen(mg)}</b></div><div><span class="lab">Used from Main Savings</span><b class="num" style="color:${covM?'var(--bad)':'var(--ok)'}">${covM?yen(covM):'¥0 ✓'}</b>${coveredIn(m.slice(0,4))?`<span class="note">Last month ${yen(coveredM(addMonths(m,-1)))} · year ${yen(coveredIn(m.slice(0,4)))}</span>`:''}</div></div></div></section>`;
