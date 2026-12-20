@@ -29,3 +29,6 @@ npx serve .
 
 ## Deploy to Vercel
 Import this repository in Vercel. No build step is needed: framework preset "Other", output directory `.`.
+
+## Install on your phone
+Open the site and use **Add to Home Screen** (Safari share menu on iPhone, or the Chrome menu on Android). It opens full screen like an app.
