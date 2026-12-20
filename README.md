@@ -12,9 +12,13 @@ A personal envelope-budgeting web app in Japanese yen. Record income and expense
 - Monthly and yearly reports with suggestions, reconciliation, JSON backup export/import
 - Foreign-currency expenses store original amount and rate
 
-## Storage
-Data is saved in the browser (localStorage). Export a backup regularly from Settings.
-Cross-device sync is not included yet.
+## Storage and sync
+With Supabase configured (`window.MS_CONFIG` near the bottom of `index.html`), you sign in with an emailed link and your data syncs across devices. Each user can only read their own rows (row level security).
+Without configuration, or if you choose "Use without signing in", data is saved in the browser only. Export a backup regularly from Settings either way.
+
+### Supabase setup
+Tables: `ms_meta` (one settings row per user) and `ms_tx` (one row per transaction), both with RLS policies `auth.uid() = user_id`, and added to the `supabase_realtime` publication. Set Authentication > URL Configuration > Site URL and Redirect URLs to the deployed site.
+Only the publishable (anon) key belongs in the code. Never commit the service_role / secret key.
 
 ## Run locally
 It is a single static file. Open `index.html` in a browser, or serve the folder:

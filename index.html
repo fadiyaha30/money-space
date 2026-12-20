@@ -138,6 +138,8 @@ input.pin{width:84px;text-align:right}
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
+<script>window.MS_CONFIG={supabaseUrl:"",supabaseKey:"sb_publishable_ImRv-zrf_ep5sdkRQzBWcg_JYzrM9q0"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 </script>
@@ -193,7 +195,7 @@ const ROUTES=[['overview','Overview','grid'],['transactions','Transactions','lis
 
 /* ============ state ============ */
 const S={mode:'loading',meta:null,tx:new Map(),txList:[],route:'overview',month:curMonth(),modal:null,ad:null,f:{q:'',kind:'',cat:'',pay:'',pending:false,all:false},rep:'month',showArch:false,loadNote:'',setup:null,cache:new Map(),dirty:false,busy:false};
-const Store={db:null,metaRef:null,txCol:null};
+const Store={db:null,metaRef:null,txCol:null,sb:null,uid:null,email:'',pending:new Map(),lastLoad:0};
 
 /* ============ ledger ============ */
 function rebuild(){S.txList=[...S.tx.values()].filter(t=>t&&validDate(t.date)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0));S.cache.clear()}
@@ -235,11 +237,13 @@ const chains=new Map();
 function chain(key,fn){const p=(chains.get(key)||Promise.resolve()).then(fn,fn);chains.set(key,p.catch(()=>{}));return p}
 function dbErr(e){toast(e&&e.code==='quota_exceeded'?'Storage is full: export a backup and remove old data.':'Could not save: '+((e&&(e.message||e.code))||'unknown error'));}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({meta:S.meta,tx:[...S.tx.values()]}))}catch(e){toast('Could not save in this browser. Export a backup now.')}}
-async function saveMeta(){S.cache.clear();if(S.mode==='db'){const d=clone(S.meta);return chain('meta',()=>Store.metaRef.set(d)).catch(dbErr)}saveLocal()}
-async function putTx(t){S.tx.set(t.id,t);rebuild();if(S.mode==='db'){const d=clone(t);return chain(t.id,()=>Store.txCol.doc(t.id).set(d)).catch(dbErr)}saveLocal()}
-async function delTx(id){S.tx.delete(id);rebuild();if(S.mode==='db')return chain(id,()=>Store.txCol.doc(id).delete()).catch(dbErr);saveLocal()}
+const pend=(k,d)=>Store.pending.set(k,(Store.pending.get(k)||0)+d);
+function sbWrite(key,fn){pend(key,1);return chain(key,async()=>{const r=await fn();if(r&&r.error)throw r.error}).finally(()=>pend(key,-1)).catch(dbErr)}
+async function saveMeta(){S.cache.clear();if(S.mode==='db'){const d=clone(S.meta);return chain('meta',()=>Store.metaRef.set(d)).catch(dbErr)}if(S.mode==='supa'){const d=clone(S.meta);return sbWrite('meta',()=>Store.sb.from('ms_meta').upsert({user_id:Store.uid,data:d,updated_at:new Date().toISOString()}))}saveLocal()}
+async function putTx(t){S.tx.set(t.id,t);rebuild();if(S.mode==='db'){const d=clone(t);return chain(t.id,()=>Store.txCol.doc(t.id).set(d)).catch(dbErr)}if(S.mode==='supa'){const d=clone(t);return sbWrite(t.id,()=>Store.sb.from('ms_tx').upsert({user_id:Store.uid,id:t.id,data:d,updated_at:new Date().toISOString()}))}saveLocal()}
+async function delTx(id){S.tx.delete(id);rebuild();if(S.mode==='db')return chain(id,()=>Store.txCol.doc(id).delete()).catch(dbErr);if(S.mode==='supa')return sbWrite(id,()=>Store.sb.from('ms_tx').delete().eq('user_id',Store.uid).eq('id',id));saveLocal()}
 function migrate(m){if(!m)return m;m.prefs=m.prefs||{};if(m.prefs.graceDays==null)m.prefs.graceDays=3;for(const k of['rules','subs','recurring','recon','dismissed','goalsLog'])m[k]=m[k]||[];m.cats=m.cats||[];return m}
-const canWrite=()=>S.mode==='db'||S.mode==='local';
+const canWrite=()=>S.mode==='db'||S.mode==='local'||S.mode==='supa';
 
 /* ============ automation: month close & recurring ============ */
 function computeClose(m){const b=balances(monthEnd(m),'close-'+m);const splits=[];let tot=0;for(const c of S.meta.cats){if(!isReset(c))continue;const v=b[c.id]||0;if(v>0){splits.push({c:c.id,a:-v});tot+=v}}if(tot>0)splits.push({c:'main',a:tot});return splits}
@@ -266,11 +270,34 @@ function startDb(db,uid){Store.db=db;Store.metaRef=db.doc('data/users/'+uid+'/me
  const fail=e=>{clearTimeout(timer);if(S.mode==='loading'){S.loadNote='error';S.loadErr=(e&&(e.message||e.code))||'';render()}else toast('Lost connection to your saved data. Reload to reconnect.')};
  Store.metaRef.onSnapshot(snap=>{if(snap.exists)S.meta=migrate(clone(snap.data()));else if(!snap.metadata.fromCache)S.meta=null;if(!snap.metadata.fromCache)metaOk=true;S.cache.clear();ready()},fail);
  Store.txCol.onSnapshot(snap=>{S.tx=new Map(snap.docs.map(d=>[d.id,clone(d.data())]));rebuild();if(!snap.metadata.fromCache)txOk=true;ready()},fail)}
+/* ---- Supabase (standalone deployment) ---- */
+async function supaBoot(){const cfg=window.MS_CONFIG||{};if(!cfg.supabaseUrl||!cfg.supabaseKey||!window.supabase){startLocal('standalone');return}
+ let sb;try{sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){startLocal('standalone');return}Store.sb=sb;
+ sb.auth.onAuthStateChange((ev,session)=>{if(session&&session.user){if(Store.uid!==session.user.id)setTimeout(()=>startSupa(session.user),0)}else if(ev==='SIGNED_OUT'){if(Store.uid)location.reload();else{S.mode='login';render()}}});
+ try{const{data}=await sb.auth.getSession();if(data&&data.session)startSupa(data.session.user);else if(!Store.uid){S.mode='login';render()}}catch(e){S.mode='login';render()}}
+async function supaLoad(){const sb=Store.sb,uid=Store.uid;const m=await sb.from('ms_meta').select('data').eq('user_id',uid).maybeSingle();if(m.error)throw m.error;
+ const rows=[];for(let from=0;from<100000;from+=1000){const r=await sb.from('ms_tx').select('id,data').eq('user_id',uid).order('id').range(from,from+999);if(r.error)throw r.error;rows.push(...r.data);if(r.data.length<1000)break}
+ return{meta:m.data?m.data.data:null,rows}}
+async function startSupa(user){if(Store.uid===user.id)return;Store.uid=user.id;Store.email=user.email||'';S.mode='loading';S.loadNote='';render();
+ const timer=setTimeout(()=>{if(S.mode==='loading'){S.loadNote='slow';render()}},10000);
+ try{const d=await supaLoad();S.meta=d.meta?migrate(d.meta):null;S.tx=new Map(d.rows.map(r=>[r.id,r.data]));rebuild();Store.lastLoad=Date.now();clearTimeout(timer);S.mode='supa';render();supaSubscribe();maintenance()}
+ catch(e){clearTimeout(timer);S.loadNote='error';S.loadErr=(e&&e.message)||String(e);render()}}
+function supaSubscribe(){const uid=Store.uid;Store.sb.channel('ms-'+uid)
+ .on('postgres_changes',{event:'*',schema:'public',table:'ms_tx',filter:'user_id=eq.'+uid},p=>{const row=p.eventType==='DELETE'?p.old:p.new;if(!row||(row.user_id&&row.user_id!==uid))return;const id=row.id;if(!id||(Store.pending.get(id)||0)>0)return;if(p.eventType==='DELETE')S.tx.delete(id);else if(p.new.data)S.tx.set(id,p.new.data);rebuild();softRender()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'ms_meta',filter:'user_id=eq.'+uid},p=>{const row=p.eventType==='DELETE'?p.old:p.new;if(!row||(row.user_id&&row.user_id!==uid))return;if((Store.pending.get('meta')||0)>0)return;S.meta=p.eventType==='DELETE'?null:migrate(p.new.data);S.cache.clear();softRender()})
+ .subscribe()}
+async function supaRefresh(){if(S.mode!=='supa'||Date.now()-Store.lastLoad<30000)return;for(const v of Store.pending.values())if(v>0)return;try{const d=await supaLoad();for(const v of Store.pending.values())if(v>0)return;S.meta=d.meta?migrate(d.meta):null;S.tx=new Map(d.rows.map(r=>[r.id,r.data]));rebuild();Store.lastLoad=Date.now();softRender()}catch(e){}}
+function loginView(){return `<div style="min-height:100vh;display:grid;place-items:center;padding:24px 16px"><div class="card sec" style="width:min(440px,100%);padding:28px;gap:16px"><div class="logo" style="width:48px;height:48px">${ic('wallet',24)}</div><h1 style="font-size:26px">Money Space</h1>
+ ${S.linkSent?`<p style="margin:0">We sent a sign-in link to <b>${esc(S.linkSent)}</b>. Open it to continue. You can close this tab.</p><button class="btn" data-act="linkAgain">Use a different email</button>`:`<p class="note" style="margin:0;font-size:14px">Sign in to keep your budget synced across your devices. We'll email you a sign-in link — no password needed.</p>
+ <form id="loginForm" style="display:flex;flex-direction:column;gap:10px"><label class="f">Email<input type="email" id="loginEmail" autocomplete="email" required placeholder="you@example.com"></label><button class="btn pri" data-act="sendLink" type="submit">Email me a sign-in link</button></form>`}
+ <button class="lnk" data-act="useLocal" style="align-self:flex-start">Use without signing in (this browser only)</button></div></div>`}
+async function sendLink(){const el=$('#loginEmail');const email=el?el.value.trim():'';if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a valid email');return}
+ const{error}=await Store.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error){toast('Could not send the link: '+error.message);return}S.linkSent=email;render()}
 async function boot(){
  const h=window.claude&&window.claude.hot;const restore=d=>{if(d&&typeof d==='object'){if(d.month)S.month=d.month;if(d.modal)S.modal=d.modal;if(d.ad)S.ad=d.ad;if(d.setup)S.setup=d.setup}};
  try{if(h&&h.ready)h.ready(d=>{restore(d);render();renderModal()});else restore(h&&h.data);h&&h.snapshot&&h.snapshot(()=>({month:S.month,modal:S.modal,ad:S.ad,setup:S.setup}))}catch(e){}
  readHash();render();
- if(!(window.claude&&window.claude.use)){startLocal('standalone');return}
+ if(!(window.claude&&window.claude.use)){supaBoot();return}
  let db=null,user=null,uid=null;
  try{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);uid=user?await user.id():null}catch(e){}
  if(db&&uid)startDb(db,uid);else startLocal('nodb')}
@@ -286,6 +313,7 @@ function toast(msg){const t=$('#toast');const d=document.createElement('div');d.
 /* ============ render root ============ */
 function render(){const app=$('#app');
  if(S.mode==='loading'){app.innerHTML=loadingView();return}
+ if(S.mode==='login'){app.innerHTML=loginView();return}
  if(!S.meta||!S.meta.setupDone){app.innerHTML=setupView();return}
  let body='';try{body=({overview:overview,transactions:txPage,funds:fundsPage,allocation:allocPage,subscriptions:subsPage,reports:reportsPage,preferences:prefsPage}[S.route]||overview)()}catch(e){console.error(e);body=`<div class="card warnbox">Something went wrong drawing this page: ${esc(e.message)}</div>`}
  app.innerHTML=shell(body)}
@@ -294,7 +322,7 @@ function loadingView(){const n=S.loadNote==='slow'?'<p>Still connecting to your 
 function shell(body){const r=S.route,title=(ROUTES.find(x=>x[0]===r)||ROUTES[0])[1];const showMonth=r!=='preferences'&&r!=='subscriptions';
  return `<div class="wrap"><aside class="side"><div class="brand"><div class="logo">${ic('wallet',18)}</div><span>Money Space</span></div>
  <nav aria-label="Main">${ROUTES.map(([k,l,i])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${ic(i)}${l}</a>`).join('')}</nav>
- <div class="store">${S.mode==='db'?'Saved privately to your account':'Saved in this browser only'}</div></aside>
+ <div class="store">${S.mode==='db'?'Saved privately to your account':S.mode==='supa'?'Synced · '+esc(Store.email):'Saved in this browser only'}</div></aside>
  <main><header class="top"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h1>${title}</h1>${showMonth?monthNav():''}</div>
  <div class="acts"><button class="btn xl" data-act="income">${ic('plus',16)}Income</button><button class="btn xl" data-act="afford">Can I afford this?</button><button class="btn pri" data-act="expense">${ic('plus',16)}Expense</button></div></header>
  ${banners()}${body}</main></div><button class="fab" data-act="expense" aria-label="Record expense">${ic('plus',26)}</button>`}
@@ -464,14 +492,14 @@ function suggestions(){const s=suggestionsData();return `<section class="card se
 function prefsPage(){const L=latest(),tracked=sum(Object.values(L));return `<section class="grid wide"><div class="card sec"><h2 style="font-size:18px">Reconcile balances</h2><p class="note" style="margin:0">Compare what Money Space tracks with your real bank and cash total. Any difference is recorded as an adjustment, not income or spending.</p><div class="strip"><div><div class="lab">Tracked total</div><div class="v num">${yen(tracked)}</div></div></div><button class="btn pri" data-act="recon">Reconcile now</button>
  ${S.meta.recon.slice(-5).reverse().map(r=>`<div class="row"><span class="grow">${shortDate(r.date)}</span><span class="note num">actual ${yen(r.actual)}</span><b class="num">${syen(r.diff)}</b></div>`).join('')}</div>
  <div class="card sec"><h2 style="font-size:18px">Preferences</h2><label class="f">Expected monthly salary (used before your first salary is recorded)<input type="text" inputmode="numeric" id="pSalary" data-pref="salary" value="${esc(S.meta.prefs.salary||'')}"></label><label class="f">Close a month this many days after it ends<input type="number" min="0" max="15" id="pGrace" data-pref="graceDays" value="${esc(S.meta.prefs.graceDays??3)}"></label><p class="note" style="margin:0">The gap gives you time to record late receipts before unused budgets move to Main Savings. Currency: Japanese yen (foreign-currency expenses are converted with the rate you enter).</p></div>
- <div class="card sec"><h2 style="font-size:18px">Backup</h2><p class="note" style="margin:0">${S.mode==='db'?'Your data is saved privately to your Claude account and syncs across your devices.':'Your data is saved in this browser only.'} Export a backup file now and then.</p><div class="chips"><button class="btn" data-act="export">Export backup</button><button class="btn" data-act="import">Import backup</button></div></div>
+ <div class="card sec"><h2 style="font-size:18px">Backup</h2><p class="note" style="margin:0">${S.mode==='db'?'Your data is saved privately to your Claude account and syncs across your devices.':S.mode==='supa'?'Your data syncs across your devices while signed in as <b>'+esc(Store.email)+'</b>.':'Your data is saved in this browser only.'} Export a backup file now and then.</p><div class="chips"><button class="btn" data-act="export">Export backup</button><button class="btn" data-act="import">Import backup</button>${S.mode==='supa'?'<button class="btn" data-act="signOut">Sign out</button>':''}</div></div>
  <div class="card sec"><h2 style="font-size:18px">Danger zone</h2><p class="note" style="margin:0">Erase every transaction, category and setting and start the setup again.</p><button class="btn danger" data-act="resetAll">Erase all data</button></div></section>`}
 
 /* ============ SETUP ============ */
 function setupInit(){if(S.setup)return;const alloc={},pcts={};DEFAULT_CATS.forEach(c=>{alloc[c.id]='';pcts[c.id]=c.p});S.setup={step:1,total:'',alloc,pcts,salary:'185000',salNow:'',salDate:todayStr()}}
 function setupView(){setupInit();const s=S.setup;let body='';
  if(s.step===1){const tot=parseYen(s.total),used=sum(Object.values(s.alloc).map(parseYen)),left=tot-used;
-  body=`<div class="lab" style="font-weight:600">Step 1 of 3 · Money you already have</div><h1 style="font-size:26px">Organize your current savings</h1><p class="note" style="margin:0">This only organizes money you already have. Salary percentages come next and apply to new income.</p>
+  const lsd=S.mode==='supa'?localBackup():null;body=`${lsd?`<div class="banner" style="background:var(--accbg)"><span class="grow">Found a budget saved in this browser (${lsd.tx.length} transactions). Move it to your account?</span><button class="btn sm pri" data-act="importLocal">Use it</button></div>`:''}<div class="lab" style="font-weight:600">Step 1 of 3 · Money you already have</div><h1 style="font-size:26px">Organize your current savings</h1><p class="note" style="margin:0">This only organizes money you already have. Salary percentages come next and apply to new income.</p>
   <label class="f">Current total savings (bank + cash)<input type="text" inputmode="numeric" id="sTotal" data-s="total" value="${esc(s.total)}" placeholder="¥0" style="font:800 22px Manrope,sans-serif;min-height:56px"></label>
   <div class="card sec" style="box-shadow:none;border:1px solid var(--line)"><div class="sech"><span class="lab">Unallocated</span><b class="num" id="sLeft" style="font:800 20px Manrope,sans-serif;color:${left<0?'var(--bad)':left>0?'var(--warn)':'var(--ok)'}">${yen(left)}</b></div><button class="lnk" data-act="sRest" style="align-self:flex-start">Put the rest in Main Savings</button>
   ${DEFAULT_CATS.map(c=>`<div class="row"><span class="dot" style="background:${c.color}"></span><label for="sa-${c.id}" class="grow" style="font-weight:600">${c.name}<div class="note" style="font-weight:400">${c.behavior==='reset'?'Monthly budget (unused moves to savings)':c.behavior==='protected'?'Protected savings':'Accumulating fund'}</div></label><input type="text" inputmode="numeric" id="sa-${c.id}" data-sa="${c.id}" value="${esc(s.alloc[c.id])}" placeholder="0" style="width:130px;text-align:right"></div>`).join('')}</div>
@@ -485,7 +513,7 @@ function setupView(){setupInit();const s=S.setup;let body='';
  else{body=`<div class="lab" style="font-weight:600">Step 3 of 3 · Optional</div><h1 style="font-size:26px">Already received this month's salary?</h1><p class="note" style="margin:0">Enter it now and it will be split into your budgets right away. You can also do this later.</p>
   <div class="fg"><label class="f">Salary deposited<input type="text" inputmode="numeric" id="sSalNow" data-s="salNow" value="${esc(s.salNow)}" placeholder="e.g. 186,400"></label><label class="f">Date<input type="date" id="sSalDate" data-s="salDate" value="${esc(s.salDate)}"></label></div>
   <div class="sfoot"><button class="btn ghost" data-act="sBack">Back</button><button class="btn pri" data-act="sFinish">Start using Money Space</button></div>`}
- return `<div style="min-height:100vh;display:grid;place-items:center;padding:24px 16px"><div class="card sec" style="width:min(620px,100%);padding:28px;gap:16px"><div style="display:flex;gap:6px">${[1,2,3].map(i=>`<span style="flex:1;height:4px;border-radius:99px;background:${i<=s.step?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>${body}${S.mode==='local'?'<p class="note" style="margin:0">Saving in this browser only.</p>':''}</div></div>`}
+ return `<div style="min-height:100vh;display:grid;place-items:center;padding:24px 16px"><div class="card sec" style="width:min(620px,100%);padding:28px;gap:16px"><div style="display:flex;gap:6px">${[1,2,3].map(i=>`<span style="flex:1;height:4px;border-radius:99px;background:${i<=s.step?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>${body}${S.mode==='local'?'<p class="note" style="margin:0">Saving in this browser only.</p>':S.mode==='supa'?'<p class="note" style="margin:0">Signed in as '+esc(Store.email)+' · <button class="lnk" data-act="signOut">Sign out</button></p>':''}</div></div>`}
 async function setupFinish(){const s=S.setup,cur=curMonth(),today=todayStr();const catsArr=DEFAULT_CATS.map(({p,...c})=>({...c,locked:false,archived:false}));const p={};for(const c of DEFAULT_CATS)if(s.pcts[c.id]>0)p[c.id]=s.pcts[c.id];
  S.meta=migrate({v:1,setupDone:true,setupMonth:cur,created:Date.now(),cats:catsArr,rules:[{from:cur,p}],prefs:{salary:parseYen(s.salary),graceDays:3}});
  await saveMeta();const splits=DEFAULT_CATS.map(c=>({c:c.id,a:parseYen(s.alloc[c.id])})).filter(x=>x.a>0);if(splits.length)await putTx({id:'open',kind:'open',date:today,amt:sum(splits.map(x=>x.a)),splits,created:Date.now()});
@@ -661,15 +689,20 @@ const A={
   else if(m.act==='import')await doImport()},
  sRest:()=>{const s=S.setup,tot=parseYen(s.total);const others=sum(Object.entries(s.alloc).filter(([k])=>k!=='main').map(([,v])=>parseYen(v)));s.alloc.main=String(Math.max(0,tot-others));render()},
  sNext:()=>{S.setup.step++;render();scrollTo(0,0)},sBack:()=>{S.setup.step--;render()},sFinish:setupFinish,
+ signOut:async()=>{try{await Store.sb.auth.signOut()}catch(e){}location.reload()},
+ sendLink:()=>sendLink(),linkAgain:()=>{S.linkSent='';render()},
+ importLocal:()=>{const d=localBackup();if(!d)return;S.importData=d;S.modal={type:'confirm',title:'Move this browser\'s budget to your account?',body:`${d.tx.length} transactions and your categories will be saved to your account and synced.`,ok:'Move it',act:'import'};renderModal()},
  noop:()=>{}
 };
-async function eraseAll(){const ids=[...S.tx.keys()];if(S.mode==='db'){for(const id of ids)await chain(id,()=>Store.txCol.doc(id).delete()).catch(()=>{});await chain('meta',()=>Store.metaRef.delete()).catch(dbErr)}S.tx=new Map();rebuild();S.meta=null;S.ad=null;S.setup=null;if(S.mode==='local')try{localStorage.removeItem(LS)}catch(e){}render();toast('All data erased')}
+function localBackup(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.meta&&d.meta.setupDone&&Array.isArray(d.tx))return{app:'money-space',meta:d.meta,tx:d.tx}}catch(e){}return null}
+async function eraseAll(){const ids=[...S.tx.keys()];if(S.mode==='supa'){pend('meta',1);const a=await Store.sb.from('ms_tx').delete().eq('user_id',Store.uid);const b=await Store.sb.from('ms_meta').delete().eq('user_id',Store.uid);pend('meta',-1);if(a.error||b.error){dbErr(a.error||b.error);return}}if(S.mode==='db'){for(const id of ids)await chain(id,()=>Store.txCol.doc(id).delete()).catch(()=>{});await chain('meta',()=>Store.metaRef.delete()).catch(dbErr)}S.tx=new Map();rebuild();S.meta=null;S.ad=null;S.setup=null;if(S.mode==='local')try{localStorage.removeItem(LS)}catch(e){}render();toast('All data erased')}
 async function doExport(){const data=JSON.stringify({app:'money-space',v:1,exported:new Date().toISOString(),meta:S.meta,tx:[...S.tx.values()]},null,1);S.exportText=data;const name='money-space-backup-'+todayStr()+'.json';
  try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data});toast('Backup saved');return}}catch(e){if(e&&/declin|cancel|abort/i.test(e.code||e.message||''))return}
  S.modal={type:'exportBox'};renderModal()}
 $('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='money-space'||!d.meta||!Array.isArray(d.tx))throw new Error('Not a Money Space backup');S.importData=d;S.modal={type:'confirm',title:'Replace all data with this backup?',body:`Backup from ${String(d.exported||'').slice(0,10)} with ${d.tx.length} transactions. Your current data will be replaced.`,ok:'Replace data',danger:true,act:'import'};renderModal()}catch(err){toast('Could not read that file: '+err.message)}});
 async function doImport(){const d=S.importData;if(!d)return;toast('Importing…');const old=[...S.tx.keys()];const keep=new Set(d.tx.map(t=>t.id));
  if(S.mode==='db'){for(const id of old)if(!keep.has(id))await chain(id,()=>Store.txCol.doc(id).delete()).catch(()=>{})}
+ if(S.mode==='supa'){pend('meta',1);try{const del=await Store.sb.from('ms_tx').delete().eq('user_id',Store.uid);if(del.error)throw del.error;const rows=d.tx.filter(t=>t&&t.id&&validDate(t.date));for(let i=0;i<rows.length;i+=500){const r=await Store.sb.from('ms_tx').upsert(rows.slice(i,i+500).map(t=>({user_id:Store.uid,id:t.id,data:t})));if(r.error)throw r.error}S.meta=migrate(clone(d.meta));const m=await Store.sb.from('ms_meta').upsert({user_id:Store.uid,data:S.meta,updated_at:new Date().toISOString()});if(m.error)throw m.error;S.tx=new Map(rows.map(t=>[t.id,t]));rebuild()}catch(e){dbErr(e)}finally{pend('meta',-1)}S.importData=null;S.ad=null;render();toast('Backup restored');return}
  S.meta=migrate(clone(d.meta));await saveMeta();S.tx=new Map();for(const t of d.tx){if(t&&t.id&&validDate(t.date)){S.tx.set(t.id,t);if(S.mode==='db')await chain(t.id,()=>Store.txCol.doc(t.id).set(clone(t))).catch(dbErr)}}rebuild();if(S.mode==='local')saveLocal();S.importData=null;S.ad=null;render();toast('Backup restored')}
 
 /* ============ events ============ */
@@ -691,8 +724,8 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.dataset.pref){const v=t.dataset.pref==='graceDays'?Math.max(0,Math.min(15,Math.round(parseNum(t.value)))):parseYen(t.value);S.meta.prefs[t.dataset.pref]=v;await saveMeta();toast('Saved')}
  if(t.dataset.sa!=null||t.dataset.s==='total')keepFocusRender()});
 function keepFocusRender(){setTimeout(()=>{const a=document.activeElement,id=a&&a.id;render();if(id){const el=document.getElementById(id);if(el){el.focus();if(el.select&&el.type!=='date')try{el.select()}catch(e){}}}},0)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.meta&&S.meta.setupDone&&canWrite())maintenance()});
-document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('visibilitychange',async()=>{if(document.hidden)return;await supaRefresh();if(S.meta&&S.meta.setupDone&&canWrite())maintenance()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='loginForm')sendLink()});
 
 window.__ms={S,splitAmount,balances,monthStats,computeClose,runCloses,postRecurring,putTx,spreadDiff,ensureDraft,adSum,saveAlloc,affordCalc,expCalc,render,A,startLocal,setupFinish,ruleFor};
 boot();
